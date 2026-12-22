@@ -1,0 +1,342 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+	--color-night: #2c2557;
+	--color-plum: #413876;
+	--color-dusk: #5b5387;
+	--color-lilac: #b3adda;
+	--color-mist: #d4cef8;
+	--color-amber: #ffad0e;
+}
+
+:root {
+	--nav-h: 3.5rem;
+	color-scheme: dark;
+}
+
+html {
+	background: var(--color-plum);
+}
+
+body {
+	min-height: 100dvh;
+	color: var(--color-mist);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-amber);
+	outline-offset: 3px;
+	border-radius: 0.5rem;
+}
+
+.app {
+	min-height: 100dvh;
+	background: radial-gradient(circle at 50% 45%, var(--color-dusk), var(--color-plum) 75%);
+}
+
+@layer components {
+	.button-primary {
+		@apply inline-flex items-center gap-2 rounded-full bg-amber px-5 py-2.5 font-semibold text-night transition hover:bg-[#ffc14d];
+	}
+	.button-ghost {
+		@apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 font-semibold text-mist transition hover:border-white/30 hover:bg-white/10 hover:text-white;
+	}
+	.card {
+		@apply rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)];
+	}
+	.chip {
+		@apply inline-flex items-center rounded-full bg-white/[0.07] px-3 py-1 text-sm text-mist;
+	}
+	.eyebrow {
+		@apply text-xs font-semibold tracking-[0.2em] text-lilac uppercase;
+	}
+}
+
+/* ---------- Scene: small screens first ---------- */
+
+.stage {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: calc(100dvh - var(--nav-h));
+	padding: 1.5rem 1rem 3rem;
+	overflow-x: clip;
+}
+
+.blob {
+	position: absolute;
+	top: 3.5rem;
+	left: 50%;
+	height: min(60vh, 34rem);
+	translate: -50% 0;
+	pointer-events: none;
+}
+
+.intro {
+	position: relative;
+	order: 1;
+	text-align: center;
+	color: var(--color-lilac);
+	font-weight: 700;
+}
+
+.intro-name {
+	font-size: clamp(1.25rem, 4vw, 1.6rem);
+	letter-spacing: 0.08em;
+}
+
+.intro-name mark {
+	background: transparent;
+	color: var(--color-amber);
+	font-size: 1.9em;
+}
+
+.intro-role {
+	font-size: clamp(0.95rem, 3vw, 1.2rem);
+	letter-spacing: 0.18em;
+}
+
+.character {
+	position: relative;
+	order: 2;
+	z-index: 2;
+	height: min(36vh, 20rem);
+	aspect-ratio: 372 / 448;
+	margin-top: 1rem;
+}
+
+.character-button {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+	border-radius: 40% 40% 30% 30%;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.character-art {
+	width: 100%;
+	height: 100%;
+}
+
+.bubble {
+	position: absolute;
+	z-index: 3;
+	top: 22%;
+	left: 64%;
+	width: max-content;
+	max-width: min(12rem, 40vw);
+	pointer-events: none;
+}
+
+.bubble-body {
+	visibility: hidden;
+	opacity: 0;
+	transform-origin: 0% 100%;
+	border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+	background: #fff;
+	color: var(--color-night);
+	padding: 0.55rem 0.85rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1.35;
+	box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+}
+
+.orbit {
+	position: relative;
+	order: 3;
+	width: 100%;
+	max-width: 30rem;
+	margin-top: 1.5rem;
+}
+
+.orbit-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.orbit-item {
+	display: flex;
+	justify-content: center;
+}
+
+.orbit-link {
+	display: block;
+	border-radius: 50%;
+	transition: background-color 0.25s;
+}
+
+.orbit-link:hover,
+.orbit-link:focus-visible {
+	background-color: rgba(0, 0, 0, 0.1);
+}
+
+.orbit-art {
+	display: block;
+	height: min(26vw, 7.5rem);
+	width: auto;
+	max-width: 100%;
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orbit-link:hover .orbit-art,
+.orbit-link:focus-visible .orbit-art {
+	transform: scale(1.07);
+}
+
+.panel {
+	position: relative;
+	order: 4;
+	z-index: 1;
+	width: 100%;
+	max-width: 48rem;
+	margin-top: 1rem;
+}
+
+.panel-icon svg {
+	height: 4rem;
+	width: auto;
+}
+
+.stage[data-mode='section'] {
+	align-items: stretch;
+	padding-top: 1rem;
+}
+
+.stage[data-mode='section'] .intro,
+.stage[data-mode='section'] .orbit,
+.stage[data-mode='section'] .blob {
+	display: none;
+}
+
+.stage[data-mode='section'] .character {
+	height: 7.5rem;
+	align-self: flex-start;
+	margin: 0 0 0 0.5rem;
+}
+
+.stage[data-mode='section'] .bubble {
+	top: 8%;
+	left: 100%;
+	max-width: min(13rem, 55vw);
+}
+
+/* ---------- Scene: wide screens ---------- */
+
+@media (min-width: 1024px) {
+	.stage {
+		--char-h: min(52vh, 34rem);
+		--char-left: calc(50% - var(--char-h) * 0.415);
+		display: block;
+		height: calc(100dvh - var(--nav-h));
+		min-height: 36rem;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	.stage[data-mode='section'] {
+		--char-h: min(46vh, 30rem);
+		--char-left: max(2vw, calc(50% - 38rem));
+		padding: 0;
+	}
+
+	.blob,
+	.stage[data-mode='section'] .blob {
+		display: block;
+		top: auto;
+		bottom: 0.5vh;
+		height: 80%;
+	}
+
+	.intro,
+	.stage[data-mode='section'] .intro {
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		bottom: calc(5vh + var(--char-h) + 1.25rem);
+	}
+
+	.character,
+	.stage[data-mode='section'] .character {
+		position: absolute;
+		bottom: 5vh;
+		left: var(--char-left);
+		height: var(--char-h);
+		margin: 0;
+	}
+
+	.bubble,
+	.stage[data-mode='section'] .bubble {
+		top: 2%;
+		bottom: auto;
+		left: 66%;
+		max-width: 14rem;
+	}
+
+	/* Next to the panel there is no room on his right, so the bubble floats above his head. */
+	.stage[data-mode='section'] .bubble {
+		top: auto;
+		bottom: 99%;
+		left: 34%;
+	}
+
+	.orbit,
+	.stage[data-mode='section'] .orbit {
+		display: block;
+		position: absolute;
+		inset: 1.5rem 0 0;
+		max-width: 76rem;
+		margin: 0 auto;
+	}
+
+	.orbit-list {
+		display: block;
+		position: relative;
+		height: 100%;
+	}
+
+	.orbit-item {
+		position: absolute;
+		top: var(--orbit-top, auto);
+		right: var(--orbit-right, auto);
+		bottom: var(--orbit-bottom, auto);
+		left: var(--orbit-left, auto);
+		z-index: 3;
+	}
+
+	.orbit-art {
+		height: var(--orbit-size, min(20vh, 12rem));
+	}
+
+	.stage[data-mode='section'] .intro,
+	.stage[data-mode='section'] .orbit-item {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.panel {
+		position: absolute;
+		inset-block: 0;
+		right: 0;
+		left: calc(var(--char-left) + var(--char-h) * 0.83 + 1.5rem);
+		max-width: none;
+		margin: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 2rem 2rem 4rem;
+	}
+
+	.panel-inner {
+		max-width: 46rem;
+	}
+
+	.panel-icon svg {
+		height: 5.5rem;
+	}
+}
