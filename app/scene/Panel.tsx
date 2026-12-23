@@ -28,7 +28,7 @@ function SectionPanel({ id }: { id: keyof typeof sections }) {
 
 export function Panel({ view }: { view: Exclude<View, 'home'> }) {
 	return (
-		<section className='panel' data-panel aria-labelledby='panel-title'>
+		<section className='panel' data-panel data-view={view} aria-labelledby='panel-title'>
 			<div className='panel-inner'>
 				<Link to='/' className='panel-back button-ghost mb-6 text-sm' data-panel-fade>
 					<ArrowLeftIcon />

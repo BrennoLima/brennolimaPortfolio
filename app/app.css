@@ -732,6 +732,13 @@ li:nth-child(even) > .browser .letter-badge,
 	background: var(--color-amber);
 }
 
+/* Two windows side by side only when each gets at least 22rem; otherwise one wide window per row. */
+.project-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	gap: 1rem;
+}
+
 /* Bleeds to the window's edges, like the page that loaded. */
 .project-shot {
 	display: block;
@@ -1041,6 +1048,11 @@ li:nth-child(even) > .browser .letter-badge,
 
 	.panel-inner {
 		max-width: 46rem;
+	}
+
+	/* Browser windows need more room than text; the rest stay at reading width. */
+	.panel[data-view='projects'] .panel-inner {
+		max-width: 64rem;
 	}
 
 	.panel-icon svg {

@@ -51,7 +51,7 @@ export function ProjectWindow({ project, first = false }: { project: Project; fi
 	return (
 		<li
 			ref={ref}
-			className={`min-w-0 ${maximised ? 'sm:col-span-2' : ''}`}
+			className={`min-w-0 ${maximised ? 'col-span-full' : ''}`}
 			data-project
 			onPointerEnter={lookAt.onPointerEnter}
 			onPointerLeave={lookAt.onPointerLeave}
