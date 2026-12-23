@@ -17,7 +17,7 @@ gsap.registerPlugin(Flip, useGSAP);
  * A project as a little browser window. Its three buttons work: red closes it back into the
  * icon (it reopens straight away), amber minimises it to its title bar, green makes it full width.
  */
-export function ProjectWindow({ project }: { project: Project }) {
+export function ProjectWindow({ project, first = false }: { project: Project; first?: boolean }) {
 	const ref = useRef<HTMLLIElement>(null);
 	const closing = useRef<gsap.core.Timeline | null>(null);
 	const [minimised, setMinimised] = useState(false);
@@ -82,6 +82,18 @@ export function ProjectWindow({ project }: { project: Project }) {
 						<span />
 					</div>
 					<div className='flex h-full flex-col' data-content>
+						{project.shot && (
+							<img
+								className='project-shot'
+								src={project.shot.src}
+								alt={project.shot.alt}
+								width={800}
+								height={500}
+								loading={first ? 'eager' : 'lazy'}
+								fetchPriority={first ? 'high' : 'auto'}
+								decoding='async'
+							/>
+						)}
 						<div className='flex items-center gap-3'>
 							<span className='letter-badge size-12 text-xl' aria-hidden='true'>
 								{name.charAt(0)}
@@ -94,7 +106,14 @@ export function ProjectWindow({ project }: { project: Project }) {
 								</p>
 							</div>
 						</div>
-						<p className='mt-4 flex-1 leading-relaxed text-ink-soft'>{project.summary}</p>
+						<p className='mt-4 leading-relaxed text-ink-soft'>{project.summary}</p>
+						{project.underTheHood && (
+							<p className='mt-3 text-sm leading-relaxed text-ink-soft'>
+								<span className='font-semibold text-ink'>Under the hood: </span>
+								{project.underTheHood}
+							</p>
+						)}
+						<span className='flex-1' />
 						<ul className='mt-4 flex flex-wrap gap-2'>
 							{project.stack.map((tech) => (
 								<li key={tech} className='chip'>

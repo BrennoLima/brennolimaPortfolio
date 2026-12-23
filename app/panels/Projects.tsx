@@ -18,8 +18,8 @@ export function Projects({ title }: { title: string }) {
 				</p>
 			</PanelHeader>
 			<ul className='grid gap-4 sm:grid-cols-2' data-panel-fade>
-				{projects.map((project) => (
-					<ProjectWindow key={project.name} project={project} />
+				{projects.map((project, index) => (
+					<ProjectWindow key={project.name} project={project} first={index === 0} />
 				))}
 			</ul>
 		</div>

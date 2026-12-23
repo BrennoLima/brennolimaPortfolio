@@ -643,6 +643,109 @@ li:nth-child(even) > .browser .letter-badge,
 	width: 60%;
 }
 
+/* ---------- Recommendations carousel ---------- */
+
+.carousel-track {
+	display: flex;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	border-radius: 14px;
+}
+
+/* Buttons and dots take over once hydrated; until then the scrollbar shows there is more. */
+.carousel-track[data-ready] {
+	align-items: flex-start;
+	scrollbar-width: none;
+	transition: height 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.carousel-track[data-ready] {
+		transition: none;
+	}
+}
+
+.carousel-track[data-ready]::-webkit-scrollbar {
+	display: none;
+}
+
+.carousel-track:focus-visible {
+	outline: 3px solid var(--color-amber);
+	outline-offset: 4px;
+}
+
+/* Room on the right and below for the card's hard shadow. */
+.carousel-slide {
+	flex: 0 0 100%;
+	padding: 0 8px 8px 0;
+	scroll-snap-align: start;
+}
+
+.carousel-arrow {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 2.5px solid var(--color-ink);
+	border-radius: 50%;
+	background: var(--color-paper);
+	box-shadow: 3px 3px 0 var(--color-ink);
+	color: var(--color-ink);
+	font-weight: 700;
+	transition:
+		transform 0.12s,
+		box-shadow 0.12s;
+}
+
+.carousel-arrow:hover {
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+.carousel-arrow:active {
+	transform: translate(3px, 3px);
+	box-shadow: none;
+}
+
+/* A 24px target around a small dot. */
+.carousel-dot {
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+}
+
+.carousel-dot::after {
+	content: '';
+	width: 0.7rem;
+	height: 0.7rem;
+	border: 2px solid var(--color-ink);
+	border-radius: 9999px;
+	background: var(--color-mist);
+	transition: width 0.2s;
+}
+
+.carousel-dot[aria-current]::after {
+	width: 1.4rem;
+	background: var(--color-amber);
+}
+
+/* Bleeds to the window's edges, like the page that loaded. */
+.project-shot {
+	display: block;
+	width: calc(100% + 2.5rem);
+	max-width: none;
+	height: auto;
+	aspect-ratio: 8 / 5;
+	margin: -1.25rem -1.25rem 1.25rem;
+	border-bottom: 2.5px solid var(--color-ink);
+	background: var(--color-mist);
+	object-fit: cover;
+	object-position: top;
+}
+
 /* ---------- Work editors ---------- */
 
 .card.editor {
