@@ -7,6 +7,9 @@ export interface CharacterControls {
 	setPose(pose: View): void;
 	poke(): void;
 	lookAt(element: Element | null): void;
+	/** Re-aim the gaze at the current lookAt target after it has moved. */
+	track(): void;
+	say(key: keyof typeof lines): void;
 	destroy(): void;
 }
 
@@ -39,7 +42,6 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 	const logo = root.querySelector<SVGPathElement>('[data-part="laptop-logo"] path')!;
 	const armL = part('arm-left');
 	const armR = part('arm-right');
-	const glyphs = all('[data-part="glyphs"] text');
 	const thought = part('thought');
 	const thoughtDots = all('[data-part="thought"] circle');
 	const zzz = all('[data-part="zzz"] text');
@@ -49,7 +51,7 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 
 	const animated = [
 		figure, upper, head, features, ...eyes, brows, browL, browR, smile, mouthOpen, glow, logo,
-		armL, armR, ...glyphs, thought, ...thoughtDots, ...zzz, question, bubble,
+		armL, armR, thought, ...thoughtDots, ...zzz, question, bubble,
 	];
 
 	gsap.set(head, { svgOrigin: '182 140' });
@@ -152,8 +154,14 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 			.to(smile, { opacity: 0, duration: 0.09 }, 0);
 	};
 
+	const resetMouth = () => {
+		gsap.set(mouthOpen, { opacity: 0, scaleY: 0.6 });
+		gsap.set(smile, { opacity: 1 });
+	};
+
 	const say = (text: string, delay = 0) => {
 		bubbleTl?.kill();
+		resetMouth();
 		const reduce = prefersReducedMotion();
 		bubbleTl = gsap
 			.timeline({ delay })
@@ -172,8 +180,7 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 	const hush = () => {
 		bubbleTl?.kill();
 		gsap.to(bubble, { autoAlpha: 0, duration: 0.2 });
-		gsap.set(mouthOpen, { opacity: 0, scaleY: 0.6 });
-		gsap.set(smile, { opacity: 1 });
+		resetMouth();
 	};
 
 	// ---------- small reactions ----------
@@ -199,26 +206,13 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 		poseTl?.kill();
 		poseTl = null;
 		lock = null;
-		gsap.killTweensOf([glow, logo, ...glyphs, thought, ...thoughtDots, question, armL, armR, browL, browR]);
+		gsap.killTweensOf([glow, logo, thought, ...thoughtDots, question, armL, armR, browL, browR]);
 		gsap.to(glow, { opacity: 0, duration: 0.4 });
 		gsap.to(logo, { fill: LOGO_FILL, duration: 0.4 });
-		gsap.set(glyphs, { opacity: 0 });
 		gsap.to([thought, question], { opacity: 0, duration: 0.3 });
 		gsap.to([armL, armR], { y: 0, duration: 0.2 });
 		gsap.to([browL, browR], { y: 0, duration: 0.3 });
-	};
-
-	const glyphLoop = (glyph: SVGElement) => {
-		const side = Number(glyph.getAttribute('x')) >= 185 ? 1 : -1;
-		return gsap
-			.timeline({ repeat: -1, repeatDelay: random(0.2, 0.8) })
-			.fromTo(
-				glyph,
-				{ x: 0, y: 0, opacity: 0, scale: 0.6, transformOrigin: '50% 50%' },
-				{ x: side * random(60, 130), y: random(-200, -150), scale: 1.15, duration: 2.4, ease: 'sine.out' }
-			)
-			.to(glyph, { opacity: 1, duration: 0.35 }, 0)
-			.to(glyph, { opacity: 0, duration: 0.6 }, 1.8);
+		gsap.to(figure, { y: 0, duration: 0.2, overwrite: 'auto' });
 	};
 
 	const setPose = (pose: View) => {
@@ -236,7 +230,6 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 				tl.to(glow, { opacity: 0.85, duration: 0.6 }).to(logo, { fill: '#FFE7A3', duration: 0.6 }, 0);
 				if (!reduce) {
 					tl.to(glow, { opacity: 0.5, duration: 1.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-					glyphs.forEach((glyph, i) => tl.add(glyphLoop(glyph), 0.2 + i * 0.45));
 				}
 				break;
 			case 'work':
@@ -394,6 +387,11 @@ export function createCharacterControls(root: HTMLElement): CharacterControls {
 			target = element;
 			gsap.to(brows, { y: element ? -2.5 : 0, duration: 0.3, overwrite: 'auto' });
 			scheduleGaze();
+		},
+		track: scheduleGaze,
+		say(key) {
+			if (dozing) return;
+			say(pick(key));
 		},
 		destroy() {
 			window.removeEventListener('pointermove', onPointerMove);

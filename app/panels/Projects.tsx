@@ -1,54 +1,27 @@
-import { useLookAt } from '~/character/CharacterContext';
+import { useRef } from 'react';
 import { projects } from '~/content';
-import { ArrowUpRightIcon, GitHubIcon } from '~/ui/icons';
+import { ProjectsHead } from '~/projects/ProjectsHead';
+import { ProjectWindow } from '~/projects/ProjectWindow';
+import { useProjectsOpening } from '~/projects/useProjectsOpening';
+import { PanelHeader } from '~/scene/PanelHeader';
 
-export function Projects() {
-	const lookAt = useLookAt();
+/** Each project is a browser window that opens out of the icon. Its title-bar buttons work. */
+export function Projects({ title }: { title: string }) {
+	const root = useRef<HTMLDivElement>(null);
+	useProjectsOpening(root);
 
 	return (
-		<ul className='grid gap-4 sm:grid-cols-2'>
-			{projects.map((project) => (
-				<li
-					key={project.name}
-					className='card flex flex-col transition hover:-translate-y-1 hover:border-amber/40'
-					onPointerEnter={lookAt.onPointerEnter}
-					onPointerLeave={lookAt.onPointerLeave}
-					onFocusCapture={lookAt.onFocus}
-					onBlurCapture={lookAt.onBlur}
-				>
-					<div className='flex items-center gap-3'>
-						<img src={project.logo} alt='' width={120} height={120} className='size-12 rounded-full' />
-						<div>
-							<h2 className='text-lg font-semibold text-white'>{project.name}</h2>
-							<p className='text-sm text-lilac'>
-								{project.kind} · {project.year}
-							</p>
-						</div>
-					</div>
-					<p className='mt-4 flex-1 leading-relaxed text-lilac'>{project.summary}</p>
-					<ul className='mt-4 flex flex-wrap gap-2'>
-						{project.stack.map((tech) => (
-							<li key={tech} className='chip'>
-								{tech}
-							</li>
-						))}
-					</ul>
-					<div className='mt-5 flex flex-wrap gap-2'>
-						{project.liveUrl && (
-							<a href={project.liveUrl} className='button-primary text-sm'>
-								Live demo
-								<ArrowUpRightIcon />
-								<span className='sr-only'>of {project.name}</span>
-							</a>
-						)}
-						<a href={project.repoUrl} className='button-ghost text-sm'>
-							<GitHubIcon />
-							Code
-							<span className='sr-only'>for {project.name} on GitHub</span>
-						</a>
-					</div>
-				</li>
-			))}
-		</ul>
+		<div ref={root}>
+			<PanelHeader icon={<ProjectsHead />} title={title} hero>
+				<p className='mt-3 text-sm text-mist' data-panel-fade>
+					The window buttons work. Try them.
+				</p>
+			</PanelHeader>
+			<ul className='grid gap-4 sm:grid-cols-2' data-panel-fade>
+				{projects.map((project) => (
+					<ProjectWindow key={project.name} project={project} />
+				))}
+			</ul>
+		</div>
 	);
 }

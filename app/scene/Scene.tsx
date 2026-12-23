@@ -5,11 +5,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router';
 import { Character } from '~/character/Character';
 import { CharacterProvider } from '~/character/CharacterContext';
+import { profile } from '~/content';
 import { prefersReducedMotion, useReducedMotion } from '~/ui/useReducedMotion';
 import { LandingBlob } from './LandingBlob';
 import { Navbar } from './Navbar';
 import { Orbit } from './Orbit';
 import { Panel } from './Panel';
+import { PanelEntryContext, type PanelEntry } from './PanelEntryContext';
 import {
 	fadeIntro,
 	gatherOrbit,
@@ -45,6 +47,7 @@ export default function Scene() {
 	const mounted = useRef(false);
 	const pending = useRef<PendingEntry | null>(null);
 	const running = useRef<gsap.core.Timeline[]>([]);
+	const entryKind = useRef<PanelEntry>('static');
 	const reduced = useReducedMotion();
 
 	useGSAP(
@@ -109,6 +112,7 @@ export default function Scene() {
 				iconBox,
 				flip: reduce || !character ? null : Flip.getState(character),
 			};
+			entryKind.current = reduce ? 'static' : iconBox ? 'flight' : 'swap';
 			shownRef.current = target;
 			setShown(target);
 		});
@@ -217,6 +221,11 @@ export default function Scene() {
 					ref={stageRef}
 					className='stage'
 					data-mode={shown === 'home' ? 'home' : 'section'}
+					onWheel={(event) => {
+						const panel = stageRef.current?.querySelector<HTMLElement>('[data-panel]');
+						if (!panel || panel.contains(event.target as Node)) return;
+						panel.scrollTop += event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+					}}
 				>
 					<LandingBlob />
 					<div className='intro' data-intro>
@@ -224,12 +233,14 @@ export default function Scene() {
 							<span className='intro-name block uppercase'>
 								I am <mark>Brenno</mark>,
 							</span>
-							<span className='intro-role block uppercase'>Creative UI/UX developer</span>
+							<span className='intro-role block uppercase'>{profile.role}</span>
 						</h1>
 					</div>
 					<Character pose={shown} />
 					<Orbit />
-					{shown !== 'home' && <Panel view={shown} />}
+					<PanelEntryContext value={entryKind}>
+						{shown !== 'home' && <Panel key={shown} view={shown} />}
+					</PanelEntryContext>
 				</main>
 				<Outlet />
 			</div>

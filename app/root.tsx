@@ -59,11 +59,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 	return (
 		<main className='mx-auto flex min-h-dvh max-w-xl flex-col items-start justify-center gap-4 p-6'>
 			<h1 className='text-3xl font-bold text-white'>Oops.</h1>
-			<p className='text-lilac'>{details}</p>
+			<p className='text-mist'>{details}</p>
 			<Link to='/' className='button-primary'>
 				Back to the start
 			</Link>
-			{stack && <pre className='w-full overflow-x-auto text-xs text-lilac'>{stack}</pre>}
+			{stack && <pre className='w-full overflow-x-auto text-xs text-mist'>{stack}</pre>}
 		</main>
 	);
 }

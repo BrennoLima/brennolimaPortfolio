@@ -1,8 +1,12 @@
 import { createContext, useContext, useMemo, useRef, type ReactNode, type RefObject } from 'react';
+import type { lines } from '~/content';
 
 export interface CharacterApi {
 	/** Point the character's gaze at an element, or pass null to go back to following the pointer. */
 	lookAt(element: Element | null): void;
+	/** Call while the lookAt target moves so his eyes keep up. */
+	track(): void;
+	say(key: keyof typeof lines): void;
 }
 
 const CharacterContext = createContext<RefObject<CharacterApi | null> | null>(null);

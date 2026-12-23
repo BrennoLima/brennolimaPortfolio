@@ -3,5 +3,5 @@ import { sectionIds } from './app/section-ids';
 
 export default {
 	ssr: false,
-	prerender: ['/', ...sectionIds.map((id) => `/${id}`)],
+	prerender: ['/', ...sectionIds.map((id) => `/${id}`), '/sitemap.xml', '/robots.txt'],
 } satisfies Config;

@@ -10,7 +10,11 @@ export function Character({ pose }: { pose: View }) {
 
 	useImperativeHandle(
 		useCharacterApiRef(),
-		() => ({ lookAt: (element) => controls.current?.lookAt(element) }),
+		() => ({
+			lookAt: (element) => controls.current?.lookAt(element),
+			track: () => controls.current?.track(),
+			say: (key) => controls.current?.say(key),
+		}),
 		[]
 	);
 

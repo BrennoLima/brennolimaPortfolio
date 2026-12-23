@@ -580,29 +580,6 @@ export function BrennoArt(props: SVGProps<SVGSVGElement>) {
 						strokeLinejoin='round'
 					/>
 				</g>
-				<g
-					data-part='glyphs'
-					fontFamily='ui-monospace, SFMono-Regular, Menlo, monospace'
-					fontWeight='700'
-					fontSize='22'
-					textAnchor='middle'
-				>
-					<text x='150' y='225' fill='#FFAD0E' opacity='0'>
-						&lt;/&gt;
-					</text>
-					<text x='215' y='225' fill='#D4CEF8' opacity='0'>
-						{'{ }'}
-					</text>
-					<text x='185' y='225' fill='#FFE7A3' opacity='0'>
-						=&gt;
-					</text>
-					<text x='240' y='225' fill='#FFAD0E' opacity='0'>
-						;
-					</text>
-					<text x='130' y='225' fill='#D4CEF8' opacity='0'>
-						[ ]
-					</text>
-				</g>
 				<g data-part='thought' fill='#D4CEF8' opacity='0'>
 					<circle cx='250' cy='52' r='5' />
 					<circle cx='266' cy='34' r='7' />

@@ -25,7 +25,7 @@ const byId: Record<SectionId, Section> = {
 		id: 'about',
 		label: 'About',
 		title: 'About me',
-		description: 'Who Brenno is, where he is based and how he likes to work.',
+		description: 'Who Brenno is, where he is based and what the people he has worked with say about him.',
 		Art: AboutArt,
 		orbit: orbit({ bottom: '6%', right: '0%' }),
 	},
