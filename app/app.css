@@ -1,0 +1,954 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+	--color-ink: #1a1523;
+	--color-ink-soft: #4a4266;
+	--color-paper: #ffffff;
+	--color-night: #2c2557;
+	--color-plum: #413876;
+	--color-dusk: #4b4379;
+	--color-lilac: #b3adda;
+	--color-mist: #d4cef8;
+	--color-amber: #ffad0e;
+}
+
+:root {
+	--nav-h: 3.5rem;
+	color-scheme: dark;
+}
+
+html {
+	background: var(--color-plum);
+}
+
+body {
+	min-height: 100dvh;
+	color: var(--color-mist);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+[role='button'],
+summary,
+label[for],
+select {
+	cursor: pointer;
+}
+
+:disabled {
+	cursor: not-allowed;
+}
+
+:focus-visible {
+	outline: 3px solid var(--color-amber);
+	outline-offset: 3px;
+	border-radius: 0.5rem;
+	box-shadow: 0 0 0 3px var(--color-ink);
+}
+
+.app {
+	min-height: 100dvh;
+	background:
+		radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1.5px) 0 0 / 22px 22px,
+		radial-gradient(circle at 50% 45%, var(--color-dusk), var(--color-plum) 75%);
+}
+
+@layer components {
+	.button-primary,
+	.button-ghost {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		border: 2.5px solid var(--color-ink);
+		border-radius: 9999px;
+		padding: 0.5rem 1.1rem;
+		color: var(--color-ink);
+		font-weight: 600;
+		box-shadow: 3px 3px 0 var(--color-ink);
+		transition:
+			transform 0.12s,
+			box-shadow 0.12s;
+	}
+	.button-primary {
+		background: var(--color-amber);
+	}
+	.button-ghost {
+		background: var(--color-paper);
+	}
+	.button-primary:hover,
+	.button-ghost:hover {
+		transform: translate(-1px, -1px);
+		box-shadow: 4px 4px 0 var(--color-ink);
+	}
+	.button-primary:active,
+	.button-ghost:active {
+		transform: translate(3px, 3px);
+		box-shadow: none;
+	}
+	.card {
+		border: 2.5px solid var(--color-ink);
+		border-radius: 14px;
+		background: var(--color-paper);
+		padding: 1.25rem;
+		color: var(--color-ink);
+		box-shadow: 5px 5px 0 var(--color-ink);
+	}
+	.card-link {
+		transition:
+			transform 0.15s,
+			box-shadow 0.15s;
+	}
+	.card-link:hover,
+	.card-link:focus-visible {
+		transform: translate(-2px, -2px);
+		box-shadow: 7px 7px 0 var(--color-ink);
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		border: 2px solid var(--color-ink);
+		border-radius: 9999px;
+		background: var(--color-mist);
+		padding: 0.15rem 0.7rem;
+		color: var(--color-ink);
+		font-size: 0.875rem;
+	}
+	.eyebrow,
+	.eyebrow-on-dark {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--color-ink-soft);
+	}
+	.eyebrow-on-dark {
+		color: var(--color-mist);
+	}
+	.link-ink {
+		color: var(--color-ink);
+		font-weight: 600;
+		text-decoration: underline 2px var(--color-amber);
+		text-underline-offset: 3px;
+		transition: background-color 0.15s;
+	}
+	.link-ink:hover {
+		background: var(--color-amber);
+	}
+}
+
+/* ---------- Scene: small screens first ---------- */
+
+.stage {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-height: calc(100dvh - var(--nav-h));
+	padding: 1.5rem 1rem 3rem;
+	overflow-x: clip;
+}
+
+.blob {
+	position: absolute;
+	top: 3.5rem;
+	left: 50%;
+	height: min(60vh, 34rem);
+	translate: -50% 0;
+	pointer-events: none;
+}
+
+.intro {
+	position: relative;
+	order: 1;
+	text-align: center;
+	color: var(--color-mist);
+	font-weight: 700;
+}
+
+.intro-name {
+	font-size: clamp(1.25rem, 4vw, 1.6rem);
+	letter-spacing: 0.08em;
+}
+
+.intro-name mark {
+	background: transparent;
+	color: var(--color-amber);
+	font-size: 1.9em;
+}
+
+.intro-role {
+	font-size: clamp(0.95rem, 3vw, 1.2rem);
+	letter-spacing: 0.18em;
+}
+
+.character {
+	position: relative;
+	order: 2;
+	z-index: 2;
+	height: min(36vh, 20rem);
+	aspect-ratio: 372 / 448;
+	margin-top: 1rem;
+}
+
+.character-button {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+	border-radius: 40% 40% 30% 30%;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.character-art {
+	width: 100%;
+	height: 100%;
+}
+
+.bubble {
+	position: absolute;
+	z-index: 3;
+	top: 22%;
+	left: 64%;
+	width: max-content;
+	max-width: min(12rem, 40vw);
+	pointer-events: none;
+}
+
+.bubble-body {
+	visibility: hidden;
+	opacity: 0;
+	transform-origin: 0% 100%;
+	border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+	background: #fff;
+	color: var(--color-night);
+	padding: 0.55rem 0.85rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1.35;
+	border: 2.5px solid var(--color-ink);
+	box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.orbit {
+	position: relative;
+	order: 3;
+	width: 100%;
+	max-width: 30rem;
+	margin-top: 1.5rem;
+}
+
+.orbit-list {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.orbit-item {
+	display: flex;
+	justify-content: center;
+}
+
+.orbit-link {
+	display: block;
+	border-radius: 50%;
+	transition: background-color 0.25s;
+}
+
+.orbit-link:hover,
+.orbit-link:focus-visible {
+	background-color: rgba(0, 0, 0, 0.1);
+}
+
+.orbit-art {
+	display: block;
+	height: min(26vw, 7.5rem);
+	width: auto;
+	max-width: 100%;
+	transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orbit-link:hover .orbit-art,
+.orbit-link:focus-visible .orbit-art {
+	transform: scale(1.07);
+}
+
+.panel {
+	position: relative;
+	order: 4;
+	z-index: 1;
+	width: 100%;
+	max-width: 48rem;
+	margin-top: 1rem;
+}
+
+.panel-icon svg {
+	height: 4rem;
+	width: auto;
+}
+
+.panel-icon [data-part='label'] {
+	display: none;
+}
+
+/* The hero head keeps the 200x200 viewBox so its flight lines up with the orbit icon;
+   the negative margin takes back the room of the hidden caption. */
+.panel-icon--hero {
+	display: block;
+	margin-bottom: -1.1rem;
+}
+
+.panel-icon--hero {
+	--hero-h: 9rem;
+}
+
+.panel-icon.panel-icon--hero svg {
+	display: block;
+	height: var(--hero-h);
+}
+
+/* Contact's viewBox is 178x141 instead of 200x200; this keeps its drawing at the same scale. */
+.panel-icon.panel-icon--hero .mail-send svg {
+	height: calc(var(--hero-h) * 0.705);
+}
+
+/* ---------- About flip card ---------- */
+
+/* GSAP turns the card; CSS only tilts it on hover, through the separate rotate property. */
+.about-flip {
+	display: block;
+	border-radius: 14px;
+	perspective: 900px;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.about-card {
+	position: relative;
+	display: block;
+	transform-style: preserve-3d;
+	transition: rotate 0.25s;
+}
+
+.about-flip:hover .about-card {
+	rotate: -3deg;
+}
+
+.about-face {
+	display: block;
+	backface-visibility: hidden;
+}
+
+/* Covers the drawn sheets: x 29–170 and y 6–170 of the 200-unit viewBox. Positioned so the
+   photo's own size never stretches the icon. */
+.about-photo {
+	position: absolute;
+	inset: 3% 15% 15% 14.5%;
+	display: flex;
+	flex-direction: column;
+	border: 2.5px solid var(--color-ink);
+	border-radius: 6px;
+	background: var(--color-paper);
+	padding: 6% 6% 0;
+	box-shadow: 5px 5px 0 var(--color-ink);
+	transform: rotateY(180deg);
+}
+
+.about-photo .polaroid-caption {
+	padding: 0.3rem 0 0.35rem;
+	font-size: clamp(0.65rem, 0.5rem + 0.6vw, 0.85rem);
+	white-space: nowrap;
+}
+
+.about-photo img {
+	flex: 1;
+	min-height: 0;
+	width: 100%;
+	border: 2px solid var(--color-ink);
+	object-fit: cover;
+	background: var(--color-mist);
+}
+
+.polaroid-caption {
+	display: block;
+	padding: 0.45rem 0 0.55rem;
+	color: var(--color-ink);
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-align: center;
+}
+
+/* ---------- Education ---------- */
+
+.grad {
+	position: relative;
+	display: block;
+	border-radius: 14px;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Sits where the thrown cap peaks, above the art. */
+.grad-confetti {
+	position: absolute;
+	top: -6%;
+	left: 52%;
+	pointer-events: none;
+}
+
+.grad-confetti > i {
+	position: absolute;
+	width: 9px;
+	height: 6px;
+	border: 1.5px solid var(--color-ink);
+	background: var(--color-paper);
+	opacity: 0;
+}
+
+.grad-confetti > i[data-tone='amber'] {
+	background: var(--color-amber);
+}
+
+.grad-confetti > i[data-tone='mist'] {
+	background: var(--color-mist);
+}
+
+.chip.seal {
+	background: var(--color-amber);
+	font-weight: 600;
+	white-space: nowrap;
+	box-shadow: 2px 2px 0 var(--color-ink);
+}
+
+.tick {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: 0.1rem;
+	border: 2px solid var(--color-ink);
+	border-radius: 9999px;
+	background: var(--color-amber);
+	color: var(--color-ink);
+}
+
+.tick svg {
+	width: 0.75rem;
+	height: 0.75rem;
+	stroke-width: 3.5;
+}
+
+/* ---------- Contact mail ---------- */
+
+.mail-send {
+	display: block;
+	border-radius: 14px;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Lives on the page body, above the character, and is placed with transforms. */
+.mail-flyer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 40;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.mail-flyer svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.card.letter {
+	padding: 1.75rem;
+}
+
+.postmark {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	border: 2px dashed var(--color-mist);
+	border-radius: 9999px;
+	padding: 0.35rem 0.9rem;
+	color: var(--color-mist);
+	font-size: 0.875rem;
+	rotate: -3deg;
+}
+
+/* ---------- Projects browser windows ---------- */
+
+.card.browser {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 0;
+}
+
+.browser-bar {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	border-bottom: 2.5px solid var(--color-ink);
+	padding: 0.45rem 0.9rem;
+}
+
+.browser-dots {
+	display: flex;
+	flex-shrink: 0;
+	margin: -0.3rem -0.3rem -0.3rem -0.45rem;
+}
+
+/* The button is a 24px tap target; the dot is drawn smaller inside it. */
+.browser-dot {
+	--dot: #f56132;
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	isolation: isolate;
+	border-radius: 50%;
+	color: var(--color-ink);
+	font-size: 0.7rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.browser-dot::after {
+	content: '';
+	position: absolute;
+	inset: 0.3rem;
+	z-index: -1;
+	border: 2px solid var(--color-ink);
+	border-radius: 50%;
+	background: var(--dot);
+}
+
+.browser-dot[data-dot='minimise'] {
+	--dot: var(--color-amber);
+}
+
+.browser-dot[data-dot='maximise'] {
+	--dot: #70cc40;
+}
+
+.browser-dot::before {
+	opacity: 0;
+}
+
+.browser-dot[data-dot='close']::before {
+	content: '×';
+}
+
+.browser-dot[data-dot='minimise']::before {
+	content: '–';
+}
+
+.browser-dot[data-dot='maximise']::before {
+	content: '+';
+}
+
+.browser-dots:hover .browser-dot::before,
+.browser-dot:focus-visible::before {
+	opacity: 1;
+}
+
+.browser-url {
+	min-width: 0;
+	flex: 1;
+	overflow: hidden;
+	border: 2px solid var(--color-ink);
+	border-radius: 9999px;
+	background: var(--color-mist);
+	padding: 0 0.7rem;
+	color: var(--color-ink);
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.browser-load {
+	position: absolute;
+	right: 0;
+	bottom: -2.5px;
+	left: 0;
+	height: 3px;
+	background: var(--color-amber);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+.browser-body {
+	position: relative;
+	flex: 1;
+	overflow: hidden;
+	padding: 1.25rem;
+}
+
+/* Shown only while a window "loads" in the Projects opening. */
+/* Stands in for a missing logo; size and font size come from utilities. */
+.letter-badge {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	border: 2.5px solid var(--color-ink);
+	border-radius: 50%;
+	background: var(--color-amber);
+	color: var(--color-ink);
+	font-weight: 700;
+}
+
+li:nth-child(even) > .browser .letter-badge,
+.quote-list > li:nth-child(even) .letter-badge {
+	background: var(--color-mist);
+}
+
+.browser-skeleton {
+	position: absolute;
+	inset: 1.25rem;
+	display: grid;
+	grid-template-columns: 3rem 1fr;
+	align-content: start;
+	gap: 0.7rem 0.75rem;
+	visibility: hidden;
+}
+
+.browser-skeleton > span {
+	height: 0.7rem;
+	border-radius: 9999px;
+	background: var(--color-mist);
+}
+
+.browser-skeleton > span:first-child {
+	grid-row: span 2;
+	width: 3rem;
+	height: 3rem;
+	border: 2px solid var(--color-ink);
+	background: var(--color-amber);
+}
+
+.browser-skeleton > span:nth-child(n + 3) {
+	grid-column: 1 / -1;
+}
+
+.browser-skeleton > span:last-child {
+	width: 60%;
+}
+
+/* ---------- Work editors ---------- */
+
+.card.editor {
+	overflow: hidden;
+	padding: 0;
+}
+
+.editor-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	border-bottom: 2.5px solid var(--color-ink);
+	background: var(--color-mist);
+	padding: 0.45rem 0.9rem;
+}
+
+.editor-tab {
+	border: 2px solid var(--color-ink);
+	border-radius: 0.4rem;
+	background: var(--color-paper);
+	padding: 0 0.55rem;
+	color: var(--color-ink);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.editor-code {
+	counter-reset: line;
+	margin: 0;
+	padding: 1rem 1.25rem 0.75rem 0;
+	color: var(--color-ink);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9rem;
+	line-height: 1.7;
+	white-space: pre-wrap;
+}
+
+.editor-line {
+	display: block;
+	min-height: 1.7em;
+	padding-left: 3rem;
+	text-indent: -3rem;
+}
+
+.editor-line::before {
+	counter-increment: line;
+	content: counter(line);
+	display: inline-block;
+	width: 2.25rem;
+	margin-right: 0.75rem;
+	text-align: right;
+	text-indent: 0;
+	color: var(--color-ink-soft);
+}
+
+.tok-kw {
+	color: var(--color-ink-soft);
+	font-weight: 700;
+}
+
+.tok-key {
+	font-weight: 600;
+}
+
+.tok-punct {
+	color: var(--color-ink-soft);
+}
+
+.tok-str {
+	background: linear-gradient(transparent 60%, rgb(255 173 14 / 0.55) 60%);
+}
+
+.is-typing::after {
+	content: '';
+	display: inline-block;
+	width: 2px;
+	height: 1.1em;
+	margin-left: 1px;
+	vertical-align: text-bottom;
+	background: var(--color-ink);
+}
+
+.editor-rest {
+	border-top: 2px dashed var(--color-ink-soft);
+	margin: 0 1.25rem;
+	padding: 1rem 0 1.25rem;
+}
+
+/* ---------- Skills stickers ---------- */
+
+.sticker-slot {
+	display: inline-block;
+	border-radius: 10px;
+}
+
+.sticker-slot[data-away] {
+	outline: 2px dashed var(--color-ink-soft);
+	outline-offset: -1px;
+}
+
+.sticker-mover {
+	position: relative;
+	z-index: 5;
+	display: inline-block;
+	touch-action: pan-y;
+	cursor: grab;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.sticker {
+	display: inline-block;
+	border: 2.5px solid var(--color-ink);
+	border-radius: 10px;
+	background: var(--color-paper);
+	padding: 0.2rem 0.65rem;
+	color: var(--color-ink);
+	font-size: 0.875rem;
+	font-weight: 600;
+	white-space: nowrap;
+	box-shadow: 2px 2px 0 var(--color-ink);
+	user-select: none;
+}
+
+.sticker-slot:nth-child(5n + 1) .sticker {
+	rotate: -2deg;
+}
+.sticker-slot:nth-child(5n + 2) .sticker {
+	rotate: 1.5deg;
+}
+.sticker-slot:nth-child(5n + 3) .sticker {
+	rotate: -1deg;
+}
+.sticker-slot:nth-child(5n + 4) .sticker {
+	rotate: 2.5deg;
+}
+
+.card[data-tone='amber'] .sticker {
+	background: var(--color-amber);
+}
+.card[data-tone='mist'] .sticker {
+	background: var(--color-mist);
+}
+
+.stage[data-mode='section'] {
+	align-items: stretch;
+	padding-top: 2rem;
+}
+
+.stage[data-mode='section'] .intro,
+.stage[data-mode='section'] .orbit,
+.stage[data-mode='section'] .blob {
+	display: none;
+}
+
+.stage[data-mode='section'] .character {
+	height: 7.5rem;
+	align-self: flex-start;
+	margin: 0 0 0 0.5rem;
+}
+
+.stage[data-mode='section'] .bubble {
+	top: 8%;
+	left: 100%;
+	max-width: min(13rem, 55vw);
+}
+
+/* ---------- Scene: wide screens ---------- */
+
+@media (min-width: 1024px) {
+	.stage {
+		--char-h: min(52vh, 34rem);
+		--char-left: calc(50% - var(--char-h) * 0.415);
+		display: block;
+		height: calc(100dvh - var(--nav-h));
+		min-height: 36rem;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	.stage[data-mode='section'] {
+		--char-h: min(46vh, 30rem);
+		--char-left: max(2vw, calc(50% - 38rem));
+		padding: 0;
+	}
+
+	.blob {
+		display: block;
+		top: auto;
+		bottom: 0.5vh;
+		height: 80%;
+	}
+
+	.intro,
+	.stage[data-mode='section'] .intro {
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		bottom: calc(5vh + var(--char-h) + 1.25rem);
+	}
+
+	.character,
+	.stage[data-mode='section'] .character {
+		position: absolute;
+		bottom: 5vh;
+		left: var(--char-left);
+		height: var(--char-h);
+		margin: 0;
+	}
+
+	.bubble,
+	.stage[data-mode='section'] .bubble {
+		top: 2%;
+		bottom: auto;
+		left: 66%;
+		max-width: 14rem;
+	}
+
+	.stage[data-mode='section'] .character {
+		bottom: calc((100% - var(--char-h)) / 2);
+	}
+
+	/* Stays at the top of the character's column while the panel scrolls. */
+	.panel-back {
+		position: fixed;
+		top: calc(var(--nav-h) + 3rem);
+		left: var(--char-left);
+		margin: 0;
+	}
+
+	/* Next to the panel there is no room on his right, so the bubble floats above his head. */
+	.stage[data-mode='section'] .bubble {
+		top: auto;
+		bottom: 99%;
+		left: 34%;
+	}
+
+	/* Centred above his head, a corner tail would point the wrong way. */
+	.stage[data-mode='section'] .bubble-body {
+		transform-origin: 50% 100%;
+		border-radius: 1.1rem;
+	}
+
+	.orbit,
+	.stage[data-mode='section'] .orbit {
+		display: block;
+		position: absolute;
+		inset: 1.5rem 0 0;
+		max-width: 76rem;
+		margin: 0 auto;
+	}
+
+	.orbit-list {
+		display: block;
+		position: relative;
+		height: 100%;
+	}
+
+	.orbit-item {
+		position: absolute;
+		top: var(--orbit-top, auto);
+		right: var(--orbit-right, auto);
+		bottom: var(--orbit-bottom, auto);
+		left: var(--orbit-left, auto);
+		z-index: 3;
+	}
+
+	.orbit-art {
+		height: var(--orbit-size, min(20vh, 12rem));
+	}
+
+	.stage[data-mode='section'] .intro,
+	.stage[data-mode='section'] .orbit-item {
+		visibility: hidden;
+		opacity: 0;
+	}
+
+	.panel {
+		position: absolute;
+		inset-block: 0;
+		right: 0;
+		/* Spans the whole stage so thrown stickers aren't clipped beside the character;
+		   the character stays above it (z-index 2), so he is still clickable. */
+		left: 0;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 3rem 2rem 4rem calc(var(--char-left) + var(--char-h) * 0.83 + 3.5rem);
+	}
+
+	.panel-inner {
+		max-width: 46rem;
+	}
+
+	.panel-icon svg {
+		height: 5.5rem;
+	}
+
+	.panel-icon--hero {
+		margin-bottom: -1.8rem;
+	}
+
+	.panel-icon--hero {
+		--hero-h: 15rem;
+	}
+}
