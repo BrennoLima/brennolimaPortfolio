@@ -12,14 +12,10 @@ export function Projects({ title }: { title: string }) {
 
 	return (
 		<div ref={root}>
-			<PanelHeader icon={<ProjectsHead />} title={title} hero>
-				<p className='mt-3 text-sm text-mist' data-panel-fade>
-					The window buttons work. Try them.
-				</p>
-			</PanelHeader>
-			<ul className='grid gap-4 sm:grid-cols-2' data-panel-fade>
-				{projects.map((project) => (
-					<ProjectWindow key={project.name} project={project} />
+			<PanelHeader icon={<ProjectsHead />} title={title} hero />
+			<ul className='project-grid' data-panel-fade>
+				{projects.map((project, index) => (
+					<ProjectWindow key={project.name} project={project} first={index === 0} />
 				))}
 			</ul>
 		</div>

@@ -4,6 +4,10 @@ import senecaLogo from './assets/seneca.webp';
 import unbLogo from './assets/unb.webp';
 import courseraLogo from './assets/coursera.webp';
 import udemyLogo from './assets/udemy.webp';
+import metafitShot from './assets/projects/metafit.webp';
+import peakPrintShot from './assets/projects/peak-print.webp';
+import pressmateShot from './assets/projects/pressmate.webp';
+import lucieShot from './assets/projects/luciehoca.webp';
 
 /** Everything the site says lives in this file. */
 
@@ -18,8 +22,8 @@ export const profile = {
 	email: 'brennocesar@live.com',
 	linkedin: 'https://www.linkedin.com/in/brennocesarlima/',
 	github: 'https://github.com/BrennoLima',
-	// Drop a résumé into public/ (for example public/resume.pdf) and set its path here.
-	resumeUrl: null as string | null,
+	// A file in public/, or null to hide the download button.
+	resumeUrl: '/brenno-lima-resume.pdf' as string | null,
 	bio: [
 		"Hi! I'm Brenno, a software engineer with 7+ years building React and TypeScript products for enterprise customers, including production AI features and full-stack delivery across UI, APIs, database, and deployment.",
 		'I ship accessible SaaS interfaces, own features through release, and use Claude, Cursor, and GitHub Copilot to build and review production code.',
@@ -99,6 +103,9 @@ export interface Project {
 	kind: string;
 	year?: string;
 	summary: string;
+	/** The interesting engineering problem, in a sentence. */
+	underTheHood?: string;
+	shot?: { src: string; alt: string };
 	stack: string[];
 	/** The main link, shown in the window's address bar. */
 	url: string;
@@ -109,19 +116,60 @@ export interface Project {
 export const projects: Project[] = [
 	{
 		name: 'MetaFit',
-		kind: 'Full-stack app with AI recommendations',
-		year: '2025',
+		kind: 'Full-stack app with AI coaching',
 		summary:
-			'Users create an account, enter goals and personal data, get AI-generated diet and workout suggestions, and log their day: food, water, cardio, weight, and more. The app stores that history and uses it for later recommendations. Built and deployed with Claude helping on the backend, database, and deployment.',
-		stack: ['React', 'Material UI', 'Node.js', 'Express', 'SQLite', 'AWS Amplify', 'Claude'],
-		url: 'https://www.linkedin.com/feed/update/urn:li:activity:7366505526412623873/',
-		urlLabel: 'Watch the walkthrough',
+			'An AI fitness coach. People enter their goals, age, weight, and activity level, get AI-generated diet and workout plans, and log meals, weight, and training.',
+		underTheHood:
+			'Every log is stored, and that history feeds the next AI plan, so recommendations adapt to real progress instead of starting from scratch.',
+		shot: {
+			src: metafitShot,
+			alt: 'MetaFit on three phones: a fitness-goal question, a muscle-gain day with calories, macros, and logged meals, and diet plans with a weekly summary.',
+		},
+		stack: ['React', 'Express', 'PostgreSQL', 'OpenAI'],
+		url: 'https://main.d7rmihgpaup8j.amplifyapp.com/',
+		urlLabel: 'Open the live app',
+	},
+	{
+		name: 'Peak Print',
+		kind: '3D-printable mountains',
+		summary:
+			'Turns a real mountain into a model you can 3D print. Pick a peak, preview its terrain in 3D, and download it as an STL or a multi-colour 3MF.',
+		underTheHood:
+			'Real elevation data becomes a printable model at a real map scale, such as 1:100,000, with the print size, vertical exaggeration, smoothing, and detail all adjustable before download.',
+		shot: {
+			src: peakPrintShot,
+			alt: 'A 3D model of Mount Fuji in Peak Print, built from real elevation data and ready to print.',
+		},
+		stack: ['Next.js', 'Three.js', 'STL', '3MF'],
+		url: 'https://main.drl6otozmck75.amplifyapp.com/?name=Mount+Fuji&lat=35.36284&lon=138.73077&km=12',
+		urlLabel: 'Print Mount Fuji',
+	},
+	{
+		name: 'Pressmate',
+		kind: 'Print-ready file checker',
+		summary:
+			'Checks print artwork before it goes to the printer. Upload a JPEG, PNG, PDF, EPS, or AI file, and it checks the finished size, bleed, and resolution, then prepares a print-ready PDF.',
+		underTheHood:
+			'Resolution is measured at the finished print size, not from the file’s pixels, and each problem comes with a plain-language note you can copy to the client.',
+		shot: {
+			src: pressmateShot,
+			alt: 'Pressmate’s result for a poster: not ready, one fix, effective resolution 120 ppi where 300 is required, and a note that RGB colours may shift.',
+		},
+		stack: ['Next.js', 'PDF', 'Print production'],
+		url: 'https://main.d1bkd3dcewd1nd.amplifyapp.com/',
+		urlLabel: 'Open the live app',
 	},
 	{
 		name: 'Illustration portfolio',
 		kind: 'luciehoca.art',
 		summary:
-			'A React site for an illustrator, with a responsive layout, custom visual design, and animation. It includes a custom logo built around her favourite colours and typography, and is made of reusable components.',
+			'A React site for an illustrator, with a responsive layout, custom visual design, and animation.',
+		underTheHood:
+			'The logo and visual identity were designed around her favourite colours and typography, then built as reusable React components.',
+		shot: {
+			src: lucieShot,
+			alt: 'Lucie Hoca’s home page: her mushroom-and-book logo, the title Illustrator and Visual Storyteller, and a painted wizard illustration.',
+		},
 		stack: ['React', 'Responsive design', 'Animation', 'Logo design'],
 		url: 'https://luciehoca.art/',
 		urlLabel: 'Visit the site',
@@ -273,20 +321,19 @@ export const certifications: CertificationGroup[] = [
 export const skills: { group: string; items: string[] }[] = [
 	{
 		group: 'Product engineering',
-		items: ['React', 'TypeScript', 'JavaScript', 'Remix', 'HTML', 'CSS', 'Redux', 'Material UI', 'Accessibility (WCAG)', 'Figma'],
+		items: ['React', 'TypeScript', 'Next.js', 'JavaScript', 'Remix', 'HTML', 'CSS', 'Redux', 'Material UI', 'Accessibility (WCAG)', 'Figma'],
 	},
 	{
 		group: 'AI in the product',
 		items: ['Chatbot experiences', 'AI translation', 'Image generation', 'Text-to-image', 'Image-to-text', 'Production release of AI features'],
 	},
 	{
-		group: 'Automation and AI tools',
-		items: ['Claude', 'Cursor', 'GitHub Copilot', 'Slack and Jira integrations', 'Grok bots'],
+		group: 'Tools and delivery',
+		items: ['Claude', 'Cursor', 'GitHub Copilot', 'Slack and Jira integrations', 'Grok bots', 'Jest', 'Git', 'Chrome DevTools'],
 	},
-	{ group: 'Quality and delivery', items: ['Jest', 'Code review', 'Performance', 'Chrome DevTools', 'Git', 'Jira'] },
 	{
 		group: 'Full stack',
-		items: ['Node.js', 'Express', 'REST', 'GraphQL', 'SQL', 'SQLite', 'AWS Amplify', 'Production deployment'],
+		items: ['Node.js', 'Express', 'REST', 'GraphQL', 'PostgreSQL', 'Prisma', 'SQL', 'AWS Amplify', 'Fly.io', 'Production deployment'],
 	},
 ];
 

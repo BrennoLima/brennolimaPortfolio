@@ -1,10 +1,11 @@
 import { useRef } from 'react';
 import { AboutHead } from '~/about/AboutHead';
+import { Recommendations } from '~/about/Recommendations';
 import { useAboutOpening } from '~/about/useAboutOpening';
 import { CalgaryArt } from '~/art/CalgaryArt';
-import { profile, recommendations, recommendationsUrl } from '~/content';
+import { profile } from '~/content';
 import { PanelHeader } from '~/scene/PanelHeader';
-import { ArrowUpRightIcon, DownloadIcon, MapPinIcon } from '~/ui/icons';
+import { DownloadIcon, MapPinIcon } from '~/ui/icons';
 
 export function About({ title }: { title: string }) {
 	const root = useRef<HTMLDivElement>(null);
@@ -57,39 +58,7 @@ export function About({ title }: { title: string }) {
 					</span>
 				</div>
 
-				<section aria-labelledby='kind-words' data-quotes>
-					<h2 id='kind-words' className='eyebrow-on-dark mb-4'>
-						Kind words
-					</h2>
-					<ul className='quote-list space-y-6'>
-						{recommendations.map((rec) => (
-							<li key={rec.name} data-quote>
-								<figure className='card'>
-									<blockquote className='space-y-3 leading-relaxed text-ink'>
-										{rec.quote.map((paragraph) => (
-											<p key={paragraph}>{paragraph}</p>
-										))}
-									</blockquote>
-									<figcaption className='mt-5 flex items-center gap-3 border-t-2 border-dashed border-ink-soft pt-4'>
-										<span className='letter-badge size-10 text-base' aria-hidden='true'>
-											{rec.name.charAt(0)}
-										</span>
-										<span className='text-sm'>
-											<span className='block font-semibold text-ink'>{rec.name}</span>
-											<span className='block text-ink-soft'>
-												{rec.title} · {rec.relation} · {rec.date}
-											</span>
-										</span>
-									</figcaption>
-								</figure>
-							</li>
-						))}
-					</ul>
-					<a href={recommendationsUrl} className='button-ghost mt-6 text-sm'>
-						See them on LinkedIn
-						<ArrowUpRightIcon />
-					</a>
-				</section>
+				<Recommendations />
 			</div>
 		</div>
 	);
